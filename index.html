@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Khan Kitchen &amp; Culinary | Charcoal-Grilled Kebab House</title>
-<meta name="description" content="Khan Kitchen & Culinary — charcoal-grilled kebabs, hand-rolled daily. Traditional Seekh, Boti Masterpieces, and Global Fusion kebabs. Order online for pickup or delivery in Gazipur." />
+<meta name="description" content="Khan Kitchen & Culinary — charcoal-grilled kebabs, hand-rolled daily. Order online directly from our menu for pickup or delivery in Gazipur." />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +22,9 @@
   <img src="logo.png" alt="" class="loader-logo" />
 </div>
 
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
 <!-- NAV -->
 <nav class="navbar" id="navbar">
   <div class="nav-container">
@@ -35,9 +38,9 @@
       <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
       <li><a href="#location" class="nav-link" data-section="location">Location</a></li>
     </ul>
-    <a href="https://khan-kitchen.square.site/" target="_blank" rel="noopener" class="nav-order">
-      <i class="fa-solid fa-bag-shopping"></i> Order Online
-    </a>
+    <button class="nav-cart" id="cartToggle">
+      <i class="fa-solid fa-bag-shopping"></i> Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
     <button class="hamburger" id="hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
@@ -55,16 +58,16 @@
   </div>
 
   <div class="hero-content">
-    <p class="hero-eyebrow reveal-in" style="--d:0"><span class="ember-dot"></span> Gazipur Culinary HQ</p>
+    <p class="hero-eyebrow reveal-in" style="--d:0"><span class="ember-dot"></span> Gazipur Culinary HQ · Order Direct, No Middleman</p>
     <img src="logo.png" alt="Khan Kitchen &amp; Culinary" class="hero-logo reveal-in" style="--d:1" />
     <p class="hero-tag reveal-in" style="--d:2">Charcoal-Grilled Excellence &middot; Smoke-Infused Perfection</p>
     <div class="hero-actions reveal-in" style="--d:3">
-      <a href="https://khan-kitchen.square.site/" target="_blank" rel="noopener" class="btn btn-gold">
-        <span>Start Your Order</span><i class="fa-solid fa-arrow-right"></i>
+      <a href="#menu" class="btn btn-primary">
+        <span>Order Now</span><i class="fa-solid fa-arrow-right"></i>
       </a>
-      <a href="#menu" class="btn btn-outline">
-        <span>Explore the Menu</span>
-      </a>
+      <button class="btn btn-outline" id="heroCartBtn">
+        <span>View Cart</span><span class="btn-badge" id="heroCartCount">0</span>
+      </button>
     </div>
   </div>
 
@@ -91,7 +94,7 @@
 
     <div class="about-copy reveal">
       <p class="section-tag">Our Story</p>
-      <h2 class="section-title">From Ember to Plate, <span class="gold-text">Crafted with Fire.</span></h2>
+      <h2 class="section-title">From Ember to Plate, <span class="accent-text">Crafted with Fire.</span></h2>
       <p>
         Khan Kitchen &amp; Culinary is built around one idea: a kebab is only as good as the fire it's cooked over.
         Every skewer is hand-shaped and marinated in-house, then finished over real charcoal for the
@@ -100,12 +103,12 @@
       <p>
         Our menu spans three signature collections — time-honored Traditional Seekh, our rich Boti
         Masterpieces, and a Global Fusion line that brings Turkish and Middle Eastern classics to the
-        same flame. Whichever you choose, it's grilled fresh to order.
+        same flame. Build your own order right here on the site — no app, no phone call.
       </p>
       <div class="feature-chips">
         <div class="chip"><i class="fa-solid fa-fire-flame-curved"></i> 100% Charcoal-Grilled</div>
         <div class="chip"><i class="fa-solid fa-hand-sparkles"></i> Hand-Rolled Daily</div>
-        <div class="chip"><i class="fa-solid fa-layer-group"></i> 3 Signature Collections</div>
+        <div class="chip"><i class="fa-solid fa-cart-shopping"></i> Order Directly Online</div>
         <div class="chip"><i class="fa-solid fa-truck-fast"></i> Pickup &amp; Delivery Ready</div>
       </div>
     </div>
@@ -116,8 +119,8 @@
 <section class="section section-alt" id="menu">
   <div class="container">
     <p class="section-tag reveal center">The Collections</p>
-    <h2 class="section-title reveal center">The Kebab <span class="gold-text">Collection</span></h2>
-    <p class="section-note reveal center">Hand-shaped, flame-grilled, and built from three distinct traditions.</p>
+    <h2 class="section-title reveal center">Build Your <span class="accent-text">Own Order.</span></h2>
+    <p class="section-note reveal center">Add any dish to your cart, review it, and send your order straight to our kitchen on WhatsApp.</p>
 
     <!-- Category showcase cards -->
     <div class="splash-grid">
@@ -154,74 +157,7 @@
 
     <!-- Menu items -->
     <div class="menu-grid" id="menuGrid">
-      <div class="menu-item reveal" data-category="seekh">
-        <div class="menu-item-top"><span class="menu-item-name">Chicken Seekh Kebab</span><span class="menu-item-price">14</span></div>
-        <p class="menu-item-desc">Minced chicken, hand-shaped and charcoal-grilled with house spices.</p>
-      </div>
-      <div class="menu-item reveal" data-category="seekh">
-        <div class="menu-item-top"><span class="menu-item-name">Beef Seekh Kebab</span><span class="menu-item-price">16</span></div>
-        <p class="menu-item-desc">Classic minced beef skewer, smoky and robust.</p>
-      </div>
-      <div class="menu-item reveal" data-category="seekh">
-        <div class="menu-item-top"><span class="menu-item-name">Mutton Seekh Kebab</span><span class="menu-item-price">18</span></div>
-        <p class="menu-item-desc">Rich minced mutton, our boldest traditional seekh.</p>
-      </div>
-      <div class="menu-item reveal" data-category="seekh">
-        <div class="menu-item-top"><span class="menu-item-name">Shami Kebab</span><span class="menu-item-price">12</span></div>
-        <p class="menu-item-desc">Pan-seared lentil &amp; meat patty kebab, delicately spiced.</p>
-      </div>
-      <div class="menu-item reveal" data-category="seekh">
-        <div class="menu-item-top"><span class="menu-item-name">Chapli Kebab</span><span class="menu-item-price">14</span></div>
-        <p class="menu-item-desc">Flattened, crisp-edged kebab in the Peshawari style.</p>
-      </div>
-
-      <div class="menu-item reveal" data-category="boti">
-        <div class="menu-item-top"><span class="menu-item-name">Chicken Boti Kebab</span><span class="menu-item-price">15</span></div>
-        <p class="menu-item-desc">Cubed chicken marinated overnight, grilled to a smoky char.</p>
-      </div>
-      <div class="menu-item reveal" data-category="boti">
-        <div class="menu-item-top"><span class="menu-item-name">Beef Boti Kebab</span><span class="menu-item-price">17</span></div>
-        <p class="menu-item-desc">Tender cubed beef, charcoal-grilled with a deep marinade.</p>
-      </div>
-      <div class="menu-item reveal" data-category="boti">
-        <div class="menu-item-top"><span class="menu-item-name">Malai Chicken Kebab</span><span class="menu-item-price">15</span></div>
-        <p class="menu-item-desc">Creamy, cheese-marinated chicken — mild and rich.</p>
-      </div>
-      <div class="menu-item reveal" data-category="boti">
-        <div class="menu-item-top"><span class="menu-item-name">Reshmi Kebab</span><span class="menu-item-price">16</span></div>
-        <p class="menu-item-desc">Silky, yogurt-marinated chicken kebab.</p>
-      </div>
-      <div class="menu-item reveal" data-category="boti">
-        <div class="menu-item-top"><span class="menu-item-name">Tandoori Chicken Kebab</span><span class="menu-item-price">16</span></div>
-        <p class="menu-item-desc">Classic tandoori spice blend, charred at high heat.</p>
-      </div>
-      <div class="menu-item reveal" data-category="boti">
-        <div class="menu-item-top"><span class="menu-item-name">Hariyali Chicken Kebab</span><span class="menu-item-price">15</span></div>
-        <p class="menu-item-desc">Marinated in fresh herbs and green chili for a bright finish.</p>
-      </div>
-      <div class="menu-item reveal" data-category="boti">
-        <div class="menu-item-top"><span class="menu-item-name">Afghani Chicken Kebab</span><span class="menu-item-price">17</span></div>
-        <p class="menu-item-desc">Mild, creamy marinade with a subtle smoky finish.</p>
-      </div>
-
-      <div class="menu-item reveal" data-category="fusion">
-        <div class="menu-item-top"><span class="menu-item-name">Doner Kebab</span><span class="menu-item-price">13</span></div>
-        <p class="menu-item-desc">Stacked, slow-roasted layers shaved fresh to order.</p>
-      </div>
-      <div class="menu-item reveal" data-category="fusion">
-        <div class="menu-item-top"><span class="menu-item-name">Turkish Adana Kebab</span><span class="menu-item-price">19</span></div>
-        <p class="menu-item-desc">Hand-minced, hand-pulled, and laced with Aleppo pepper.</p>
-      </div>
-      <div class="menu-item reveal" data-category="fusion">
-        <div class="menu-item-top"><span class="menu-item-name">Shish Taouk Kebab</span><span class="menu-item-price">15</span></div>
-        <p class="menu-item-desc">Garlic-and-lemon marinated chicken, Levantine style.</p>
-      </div>
-    </div>
-
-    <div class="menu-cta reveal">
-      <a href="https://khan-kitchen.square.site/" target="_blank" rel="noopener" class="btn btn-gold">
-        <span>Order These Online</span><i class="fa-solid fa-arrow-right"></i>
-      </a>
+      <!-- items injected by JS from MENU_DATA, see js/script.js -->
     </div>
   </div>
 </section>
@@ -241,9 +177,9 @@
         <p>Spice blends and marinades made fresh in-house, not from a jar.</p>
       </div>
       <div class="why-card reveal">
-        <div class="why-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
-        <h3>Easy Online Ordering</h3>
-        <p>Order ahead for pickup or delivery in a couple of taps.</p>
+        <div class="why-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <h3>Order Straight to the Kitchen</h3>
+        <p>Build your cart here and your order lands directly on our WhatsApp — no third party in between.</p>
       </div>
       <div class="why-card reveal">
         <div class="why-icon"><i class="fa-solid fa-leaf"></i></div>
@@ -258,7 +194,7 @@
 <section class="section section-alt" id="gallery">
   <div class="container">
     <p class="section-tag reveal center">Kebab Gallery</p>
-    <h2 class="section-title reveal center">Straight Off <span class="gold-text">the Grill.</span></h2>
+    <h2 class="section-title reveal center">Straight Off <span class="accent-text">the Grill.</span></h2>
 
     <div class="gallery-grid">
       <div class="gallery-item gallery-tall reveal"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=900&q=80" alt="Kebabs grilling over charcoal flame" /></div>
@@ -276,10 +212,10 @@
   <div class="container order-banner-inner reveal">
     <div>
       <h2>Craving that Smoky Char?</h2>
-      <p>Order online for pickup or delivery — ready hot off the grill.</p>
+      <p>Add your favorites to the cart and send your order in seconds.</p>
     </div>
-    <a href="https://khan-kitchen.square.site/" target="_blank" rel="noopener" class="btn btn-gold">
-      <span>Order Online Now</span><i class="fa-solid fa-arrow-right"></i>
+    <a href="#menu" class="btn btn-primary">
+      <span>Start Ordering</span><i class="fa-solid fa-arrow-right"></i>
     </a>
   </div>
 </section>
@@ -294,18 +230,18 @@
     </div>
     <div class="location-info reveal">
       <p class="section-tag">Visit Us</p>
-      <h2 class="section-title">Gazipur <span class="gold-text">Culinary HQ.</span></h2>
+      <h2 class="section-title">Gazipur <span class="accent-text">Culinary HQ.</span></h2>
       <p>
-        The premier destination for charcoal-grilled excellence. Experience our smoke-infused menu via
+        The premier destination for charcoal-grilled excellence. Order ahead right here on the site for
         premium delivery or local pickup.
       </p>
       <ul class="location-list">
         <li><i class="fa-solid fa-location-dot"></i> Gazipur, Bangladesh</li>
-        <li><i class="fa-solid fa-clock"></i> See current hours on our ordering page</li>
+        <li><i class="fa-brands fa-whatsapp"></i> Orders confirmed over WhatsApp</li>
         <li><i class="fa-solid fa-truck"></i> Delivery &amp; pickup available</li>
       </ul>
-      <a href="https://khan-kitchen.square.site/" target="_blank" rel="noopener" class="btn btn-gold">
-        <span>Directions &amp; Orders</span><i class="fa-solid fa-arrow-right"></i>
+      <a href="#menu" class="btn btn-primary">
+        <span>Order from the Menu</span><i class="fa-solid fa-arrow-right"></i>
       </a>
     </div>
   </div>
@@ -322,15 +258,90 @@
       <li><a href="#menu">Menu</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#location">Location</a></li>
-      <li><a href="https://khan-kitchen.square.site/" target="_blank" rel="noopener">Order Online</a></li>
     </ul>
     <p class="footer-copy">&copy; <span id="year"></span> Khan Kitchen &amp; Culinary. All rights reserved.</p>
   </div>
 </footer>
 
-<a href="https://khan-kitchen.square.site/" target="_blank" rel="noopener" class="floating-order" aria-label="Order online">
+<!-- Floating cart button (mobile/scroll) -->
+<button class="floating-cart" id="floatingCart" aria-label="View cart">
   <i class="fa-solid fa-bag-shopping"></i>
-</a>
+  <span class="cart-count" id="floatingCartCount">0</span>
+</button>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <h3><i class="fa-solid fa-bag-shopping"></i> Your Order</h3>
+    <button class="cart-close" id="cartClose" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <i class="fa-solid fa-utensils"></i>
+      <p>Your cart is empty.<br>Add something delicious from the menu.</p>
+    </div>
+  </div>
+
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <strong id="cartSubtotal">0</strong>
+    </div>
+    <button class="btn btn-primary btn-full" id="checkoutBtn">
+      <span>Checkout via WhatsApp</span><i class="fa-brands fa-whatsapp"></i>
+    </button>
+  </div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutOverlay"></div>
+<div class="checkout-modal" id="checkoutModal">
+  <div class="checkout-header">
+    <h3>Review &amp; Place Order</h3>
+    <button class="cart-close" id="checkoutClose" aria-label="Close checkout"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <form id="checkoutForm" class="checkout-form">
+    <div class="checkout-summary" id="checkoutSummary"></div>
+
+    <div class="form-group">
+      <input type="text" id="custName" required placeholder=" " />
+      <label for="custName">Your Name</label>
+    </div>
+    <div class="form-group">
+      <input type="tel" id="custPhone" required placeholder=" " />
+      <label for="custPhone">Your Phone Number</label>
+    </div>
+
+    <div class="order-type-toggle">
+      <label class="radio-pill">
+        <input type="radio" name="orderType" value="Pickup" checked />
+        <span><i class="fa-solid fa-store"></i> Pickup</span>
+      </label>
+      <label class="radio-pill">
+        <input type="radio" name="orderType" value="Delivery" />
+        <span><i class="fa-solid fa-truck"></i> Delivery</span>
+      </label>
+    </div>
+
+    <div class="form-group" id="addressGroup" style="display:none;">
+      <input type="text" id="custAddress" placeholder=" " />
+      <label for="custAddress">Delivery Address</label>
+    </div>
+
+    <div class="form-group">
+      <textarea id="custNotes" rows="3" placeholder=" "></textarea>
+      <label for="custNotes">Notes (spice level, allergies, etc.)</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-full">
+      <span>Send Order on WhatsApp</span><i class="fa-brands fa-whatsapp"></i>
+    </button>
+    <p class="form-hint">This opens WhatsApp with your order pre-filled — just hit send to confirm with our kitchen.</p>
+  </form>
+</div>
 
 <script src="js/script.js"></script>
 </body>
