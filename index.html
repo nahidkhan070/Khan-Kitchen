@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Khan Kitchen &amp; Culinary | Charcoal-Grilled Kebab House</title>
+<meta name="description" content="Khan Kitchen & Culinary — charcoal-grilled kebabs, hand-rolled daily. Traditional Seekh, Boti Masterpieces, and Global Fusion kebabs. Order online for pickup or delivery in Gazipur." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="logo.png" type="image/png">
+</head>
+<body>
+
+<div class="grain-overlay"></div>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <img src="logo.png" alt="" class="loader-logo" />
+</div>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo">
+      <img src="logo.png" alt="Khan Kitchen &amp; Culinary" />
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+      <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+      <li><a href="#menu" class="nav-link" data-section="menu">Menu</a></li>
+      <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
+      <li><a href="#location" class="nav-link" data-section="location">Location</a></li>
+    </ul>
+    <a href="https://khan-kitchen.square.site/" target="_blank" rel="noopener" class="nav-order">
+      <i class="fa-solid fa-bag-shopping"></i> Order Online
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-bg">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-grilling-meat-and-vegetables-on-a-flaming-grill-4235-large.mp4" type="video/mp4">
+    </video>
+    <div class="hero-scrim"></div>
+    <div class="hero-vignette"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow reveal-in" style="--d:0"><span class="ember-dot"></span> Gazipur Culinary HQ</p>
+    <img src="logo.png" alt="Khan Kitchen &amp; Culinary" class="hero-logo reveal-in" style="--d:1" />
+    <p class="hero-tag reveal-in" style="--d:2">Charcoal-Grilled Excellence &middot; Smoke-Infused Perfection</p>
+    <div class="hero-actions reveal-in" style="--d:3">
+      <a href="https://khan-kitchen.square.site/" target="_blank" rel="noopener" class="btn btn-gold">
+        <span>Start Your Order</span><i class="fa-solid fa-arrow-right"></i>
+      </a>
+      <a href="#menu" class="btn btn-outline">
+        <span>Explore the Menu</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-line"><div class="scroll-line-fill"></div></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-media reveal">
+      <div class="about-frame">
+        <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=1000&q=80" alt="Charcoal grilling kebabs over open flame" />
+      </div>
+      <div class="about-badge">
+        <i class="fa-solid fa-fire"></i>
+        <span>Fired Over<br>Real Charcoal</span>
+      </div>
+    </div>
+
+    <div class="about-copy reveal">
+      <p class="section-tag">Our Story</p>
+      <h2 class="section-title">From Ember to Plate, <span class="gold-text">Crafted with Fire.</span></h2>
+      <p>
+        Khan Kitchen &amp; Culinary is built around one idea: a kebab is only as good as the fire it's cooked over.
+        Every skewer is hand-shaped and marinated in-house, then finished over real charcoal for the
+        smoke-kissed char that defines our kitchen.
+      </p>
+      <p>
+        Our menu spans three signature collections — time-honored Traditional Seekh, our rich Boti
+        Masterpieces, and a Global Fusion line that brings Turkish and Middle Eastern classics to the
+        same flame. Whichever you choose, it's grilled fresh to order.
+      </p>
+      <div class="feature-chips">
+        <div class="chip"><i class="fa-solid fa-fire-flame-curved"></i> 100% Charcoal-Grilled</div>
+        <div class="chip"><i class="fa-solid fa-hand-sparkles"></i> Hand-Rolled Daily</div>
+        <div class="chip"><i class="fa-solid fa-layer-group"></i> 3 Signature Collections</div>
+        <div class="chip"><i class="fa-solid fa-truck-fast"></i> Pickup &amp; Delivery Ready</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="section section-alt" id="menu">
+  <div class="container">
+    <p class="section-tag reveal center">The Collections</p>
+    <h2 class="section-title reveal center">The Kebab <span class="gold-text">Collection</span></h2>
+    <p class="section-note reveal center">Hand-shaped, flame-grilled, and built from three distinct traditions.</p>
+
+    <!-- Category showcase cards -->
+    <div class="splash-grid">
+      <article class="splash-card reveal">
+        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80" alt="Traditional seekh kebabs on the grill" />
+        <div class="splash-overlay">
+          <h3>Traditional Seekh</h3>
+          <p>Chicken &middot; Beef &middot; Mutton</p>
+        </div>
+      </article>
+      <article class="splash-card splash-mid reveal">
+        <img src="https://images.unsplash.com/photo-1633383718081-22ac93e3dbf1?auto=format&fit=crop&w=800&q=80" alt="Boti masterpiece kebabs" />
+        <div class="splash-overlay">
+          <h3>Boti Masterpiece</h3>
+          <p>Malai Chicken &middot; Reshmi &middot; Tandoori</p>
+        </div>
+      </article>
+      <article class="splash-card reveal">
+        <img src="https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=800&q=80" alt="Global fusion kebabs" />
+        <div class="splash-overlay">
+          <h3>Global Fusion</h3>
+          <p>Doner &middot; Adana &middot; Shish Taouk</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="menu-filters reveal">
+      <button class="filter-btn active" data-filter="all">All Items</button>
+      <button class="filter-btn" data-filter="seekh">Traditional Seekh</button>
+      <button class="filter-btn" data-filter="boti">Boti Masterpiece</button>
+      <button class="filter-btn" data-filter="fusion">Global Fusion</button>
+    </div>
+
+    <!-- Menu items -->
+    <div class="menu-grid" id="menuGrid">
+      <div class="menu-item reveal" data-category="seekh">
+        <div class="menu-item-top"><span class="menu-item-name">Chicken Seekh Kebab</span><span class="menu-item-price">14</span></div>
+        <p class="menu-item-desc">Minced chicken, hand-shaped and charcoal-grilled with house spices.</p>
+      </div>
+      <div class="menu-item reveal" data-category="seekh">
+        <div class="menu-item-top"><span class="menu-item-name">Beef Seekh Kebab</span><span class="menu-item-price">16</span></div>
+        <p class="menu-item-desc">Classic minced beef skewer, smoky and robust.</p>
+      </div>
+      <div class="menu-item reveal" data-category="seekh">
+        <div class="menu-item-top"><span class="menu-item-name">Mutton Seekh Kebab</span><span class="menu-item-price">18</span></div>
+        <p class="menu-item-desc">Rich minced mutton, our boldest traditional seekh.</p>
+      </div>
+      <div class="menu-item reveal" data-category="seekh">
+        <div class="menu-item-top"><span class="menu-item-name">Shami Kebab</span><span class="menu-item-price">12</span></div>
+        <p class="menu-item-desc">Pan-seared lentil &amp; meat patty kebab, delicately spiced.</p>
+      </div>
+      <div class="menu-item reveal" data-category="seekh">
+        <div class="menu-item-top"><span class="menu-item-name">Chapli Kebab</span><span class="menu-item-price">14</span></div>
+        <p class="menu-item-desc">Flattened, crisp-edged kebab in the Peshawari style.</p>
+      </div>
+
+      <div class="menu-item reveal" data-category="boti">
+        <div class="menu-item-top"><span class="menu-item-name">Chicken Boti Kebab</span><span class="menu-item-price">15</span></div>
+        <p class="menu-item-desc">Cubed chicken marinated overnight, grilled to a smoky char.</p>
+      </div>
+      <div class="menu-item reveal" data-category="boti">
+        <div class="menu-item-top"><span class="menu-item-name">Beef Boti Kebab</span><span class="menu-item-price">17</span></div>
+        <p class="menu-item-desc">Tender cubed beef, charcoal-grilled with a deep marinade.</p>
+      </div>
+      <div class="menu-item reveal" data-category="boti">
+        <div class="menu-item-top"><span class="menu-item-name">Malai Chicken Kebab</span><span class="menu-item-price">15</span></div>
+        <p class="menu-item-desc">Creamy, cheese-marinated chicken — mild and rich.</p>
+      </div>
+      <div class="menu-item reveal" data-category="boti">
+        <div class="menu-item-top"><span class="menu-item-name">Reshmi Kebab</span><span class="menu-item-price">16</span></div>
+        <p class="menu-item-desc">Silky, yogurt-marinated chicken kebab.</p>
+      </div>
+      <div class="menu-item reveal" data-category="boti">
+        <div class="menu-item-top"><span class="menu-item-name">Tandoori Chicken Kebab</span><span class="menu-item-price">16</span></div>
+        <p class="menu-item-desc">Classic tandoori spice blend, charred at high heat.</p>
+      </div>
+      <div class="menu-item reveal" data-category="boti">
+        <div class="menu-item-top"><span class="menu-item-name">Hariyali Chicken Kebab</span><span class="menu-item-price">15</span></div>
+        <p class="menu-item-desc">Marinated in fresh herbs and green chili for a bright finish.</p>
+      </div>
+      <div class="menu-item reveal" data-category="boti">
+        <div class="menu-item-top"><span class="menu-item-name">Afghani Chicken Kebab</span><span class="menu-item-price">17</span></div>
+        <p class="menu-item-desc">Mild, creamy marinade with a subtle smoky finish.</p>
+      </div>
+
+      <div class="menu-item reveal" data-category="fusion">
+        <div class="menu-item-top"><span class="menu-item-name">Doner Kebab</span><span class="menu-item-price">13</span></div>
+        <p class="menu-item-desc">Stacked, slow-roasted layers shaved fresh to order.</p>
+      </div>
+      <div class="menu-item reveal" data-category="fusion">
+        <div class="menu-item-top"><span class="menu-item-name">Turkish Adana Kebab</span><span class="menu-item-price">19</span></div>
+        <p class="menu-item-desc">Hand-minced, hand-pulled, and laced with Aleppo pepper.</p>
+      </div>
+      <div class="menu-item reveal" data-category="fusion">
+        <div class="menu-item-top"><span class="menu-item-name">Shish Taouk Kebab</span><span class="menu-item-price">15</span></div>
+        <p class="menu-item-desc">Garlic-and-lemon marinated chicken, Levantine style.</p>
+      </div>
+    </div>
+
+    <div class="menu-cta reveal">
+      <a href="https://khan-kitchen.square.site/" target="_blank" rel="noopener" class="btn btn-gold">
+        <span>Order These Online</span><i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+        <h3>Real Charcoal Flame</h3>
+        <p>Every order is finished over genuine charcoal for authentic smoke and char.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><i class="fa-solid fa-mortar-pestle"></i></div>
+        <h3>House-Made Marinades</h3>
+        <p>Spice blends and marinades made fresh in-house, not from a jar.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+        <h3>Easy Online Ordering</h3>
+        <p>Order ahead for pickup or delivery in a couple of taps.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><i class="fa-solid fa-leaf"></i></div>
+        <h3>Fresh, Never Frozen</h3>
+        <p>Meats are hand-shaped daily — nothing sits pre-made in a freezer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section section-alt" id="gallery">
+  <div class="container">
+    <p class="section-tag reveal center">Kebab Gallery</p>
+    <h2 class="section-title reveal center">Straight Off <span class="gold-text">the Grill.</span></h2>
+
+    <div class="gallery-grid">
+      <div class="gallery-item gallery-tall reveal"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=900&q=80" alt="Kebabs grilling over charcoal flame" /></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80" alt="Traditional seekh kebabs" /></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1633383718081-22ac93e3dbf1?auto=format&fit=crop&w=800&q=80" alt="Boti masterpiece kebabs" /></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=800&q=80" alt="Global fusion kebabs" /></div>
+      <div class="gallery-item gallery-tall reveal"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" alt="Grilled skewers close up" /></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="Charcoal grill flames" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER CTA BANNER -->
+<section class="order-banner">
+  <div class="container order-banner-inner reveal">
+    <div>
+      <h2>Craving that Smoky Char?</h2>
+      <p>Order online for pickup or delivery — ready hot off the grill.</p>
+    </div>
+    <a href="https://khan-kitchen.square.site/" target="_blank" rel="noopener" class="btn btn-gold">
+      <span>Order Online Now</span><i class="fa-solid fa-arrow-right"></i>
+    </a>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section" id="location">
+  <div class="container location-grid">
+    <div class="location-map reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d116541.3852077586!2d90.316869!3d23.999941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755daf54924c03b%3A0x8698944161c9e83b!2sGazipur!5e0!3m2!1sen!2sbd!4v1712650000000!5m2!1sen!2sbd"
+        width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy" title="Khan Kitchen location map"></iframe>
+    </div>
+    <div class="location-info reveal">
+      <p class="section-tag">Visit Us</p>
+      <h2 class="section-title">Gazipur <span class="gold-text">Culinary HQ.</span></h2>
+      <p>
+        The premier destination for charcoal-grilled excellence. Experience our smoke-infused menu via
+        premium delivery or local pickup.
+      </p>
+      <ul class="location-list">
+        <li><i class="fa-solid fa-location-dot"></i> Gazipur, Bangladesh</li>
+        <li><i class="fa-solid fa-clock"></i> See current hours on our ordering page</li>
+        <li><i class="fa-solid fa-truck"></i> Delivery &amp; pickup available</li>
+      </ul>
+      <a href="https://khan-kitchen.square.site/" target="_blank" rel="noopener" class="btn btn-gold">
+        <span>Directions &amp; Orders</span><i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <img src="logo.png" alt="Khan Kitchen &amp; Culinary" class="footer-logo" />
+    <ul class="footer-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="https://khan-kitchen.square.site/" target="_blank" rel="noopener">Order Online</a></li>
+    </ul>
+    <p class="footer-copy">&copy; <span id="year"></span> Khan Kitchen &amp; Culinary. All rights reserved.</p>
+  </div>
+</footer>
+
+<a href="https://khan-kitchen.square.site/" target="_blank" rel="noopener" class="floating-order" aria-label="Order online">
+  <i class="fa-solid fa-bag-shopping"></i>
+</a>
+
+<script src="js/script.js"></script>
+</body>
+</html>
