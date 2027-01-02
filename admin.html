@@ -28,7 +28,7 @@
     <p class="pin-error" id="pinError" style="display:none;">Incorrect PIN. Try again.</p>
     <p class="demo-note">
       <i class="fa-solid fa-triangle-exclamation"></i>
-      Demo PIN: <code>1234</code>. This is a local, device-only preview — see the note below once unlocked.
+      Demo PIN: <code>1234</code>. This PIN is a screen lock, not real login — see the note below once unlocked.
     </p>
   </div>
 
@@ -45,11 +45,13 @@
     <div class="admin-banner">
       <i class="fa-solid fa-circle-info"></i>
       <p>
-        <strong>This is a local demo, not a production admin system.</strong>
-        Orders, reservations and reviews shown here are stored in <em>this browser's</em> storage only —
-        they are not synced from customers' devices or a real server. To give your staff a real,
-        shared, secure dashboard, this page would need a backend database (e.g. Firebase, Supabase, or
-        a custom server) in place of browser storage.
+        <strong>Orders, reservations and reviews now sync live from a shared database</strong> —
+        this dashboard shows the same data on any device or browser, in real time.
+        The PIN above is only a screen lock for this page, though: it is not a real staff login.
+        Because there's no login check on the server side yet, the underlying database has to stay
+        fairly open for this to work — anyone who found the project's address could, in principle,
+        read or write this data directly, not just through this page. The next step to close that
+        gap is adding real per-staff accounts (email + password) with Firebase Authentication.
       </p>
     </div>
 
@@ -86,6 +88,9 @@
 
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-init.js"></script>
 <script src="js/shared.js"></script>
 <script src="js/admin.js"></script>
 </body>

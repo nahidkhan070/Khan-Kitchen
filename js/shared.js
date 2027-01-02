@@ -87,22 +87,20 @@ function formatPrice(amountBDT, currency) {
   return `${symbol}${formatted}`;
 }
 
-// ---------- Orders (shared by site + admin dashboard) ----------
-const ORDERS_KEY = 'khanKitchenOrders';
+// ---------- Orders / Reservations / Reviews (Firebase Firestore) ----------
+// These now live in a shared Firestore database (see js/firebase-init.js),
+// not per-browser localStorage, so the admin dashboard and order tracking
+// work from any device. Each collection keeps a local in-memory cache that
+// a live `onSnapshot` listener keeps fresh; render functions keep calling
+// the same loadX() getters as before (now reading the cache), and register
+// with onXChange(fn) to re-render whenever new data arrives.
+//
+// Security note: with no real login yet (see admin.js), Firestore's rules
+// have to stay fairly open for this to work — see the rules doc shared
+// alongside this project, and its README section on this tradeoff.
 
 function genOrderId() {
   return 'KK' + Math.floor(100000 + Math.random() * 900000);
-}
-function loadOrders() {
-  try { return JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; } catch (e) { return []; }
-}
-function saveOrders(orders) {
-  try { localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); } catch (e) {}
-}
-function addOrder(order) {
-  const orders = loadOrders();
-  orders.unshift(order);
-  saveOrders(orders);
 }
 function orderStatusStages(type) {
   return type === 'Delivery'
@@ -119,25 +117,90 @@ function computeOrderStatus(order) {
   return stages[3];
 }
 
+// ---------- Orders ----------
+let ordersCache = [];
+let ordersListeners = [];
+let ordersUnsub = null;
+function onOrdersChange(cb) { ordersListeners.push(cb); }
+function startOrdersListener() {
+  if (ordersUnsub) return; // already listening
+  ordersUnsub = db.collection('orders').orderBy('placedAt', 'desc').onSnapshot(
+    snap => {
+      ordersCache = snap.docs.map(d => d.data());
+      ordersListeners.forEach(cb => cb());
+    },
+    err => console.error('Could not load orders from Firebase:', err)
+  );
+}
+function loadOrders() { return ordersCache; }
+async function addOrder(order) {
+  await db.collection('orders').doc(order.id).set(order);
+}
+async function updateOrderStatus(orderId, status) {
+  await db.collection('orders').doc(orderId).update({ manualStatus: status });
+}
+async function clearOrders() {
+  const snap = await db.collection('orders').get();
+  const batch = db.batch();
+  snap.docs.forEach(d => batch.delete(d.ref));
+  await batch.commit();
+}
+// Used by customer-facing order tracking: fetches ONE order by its ID
+// directly, rather than syncing the whole orders collection to every
+// visitor's browser (better for privacy — see the rules doc).
+async function getOrderById(id) {
+  const doc = await db.collection('orders').doc(id).get();
+  return doc.exists ? doc.data() : null;
+}
+
 // ---------- Reservations ----------
-const RESERVATIONS_KEY = 'khanKitchenReservations';
-function loadReservations() {
-  try { return JSON.parse(localStorage.getItem(RESERVATIONS_KEY)) || []; } catch (e) { return []; }
+let reservationsCache = [];
+let reservationsListeners = [];
+let reservationsUnsub = null;
+function onReservationsChange(cb) { reservationsListeners.push(cb); }
+function startReservationsListener() {
+  if (reservationsUnsub) return;
+  reservationsUnsub = db.collection('reservations').orderBy('placedAt', 'desc').onSnapshot(
+    snap => {
+      reservationsCache = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+      reservationsListeners.forEach(cb => cb());
+    },
+    err => console.error('Could not load reservations from Firebase:', err)
+  );
 }
-function saveReservations(list) {
-  try { localStorage.setItem(RESERVATIONS_KEY, JSON.stringify(list)); } catch (e) {}
+function loadReservations() { return reservationsCache; }
+async function addReservation(res) {
+  await db.collection('reservations').add(res);
 }
-function addReservation(res) {
-  const list = loadReservations();
-  list.unshift(res);
-  saveReservations(list);
+async function clearReservations() {
+  const snap = await db.collection('reservations').get();
+  const batch = db.batch();
+  snap.docs.forEach(d => batch.delete(d.ref));
+  await batch.commit();
 }
 
 // ---------- Reviews ----------
-const REVIEWS_KEY = 'khanKitchenReviews';
-function loadReviews() {
-  try { return JSON.parse(localStorage.getItem(REVIEWS_KEY)) || []; } catch (e) { return []; }
+let reviewsCache = [];
+let reviewsListeners = [];
+let reviewsUnsub = null;
+function onReviewsChange(cb) { reviewsListeners.push(cb); }
+function startReviewsListener() {
+  if (reviewsUnsub) return;
+  reviewsUnsub = db.collection('reviews').orderBy('date', 'desc').onSnapshot(
+    snap => {
+      reviewsCache = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+      reviewsListeners.forEach(cb => cb());
+    },
+    err => console.error('Could not load reviews from Firebase:', err)
+  );
 }
-function saveReviews(reviews) {
-  try { localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews)); } catch (e) {}
+function loadReviews() { return reviewsCache; }
+async function addReview(review) {
+  await db.collection('reviews').add(review);
+}
+async function clearReviews() {
+  const snap = await db.collection('reviews').get();
+  const batch = db.batch();
+  snap.docs.forEach(d => batch.delete(d.ref));
+  await batch.commit();
 }

@@ -89,7 +89,6 @@ function renderCartCounts() {
 
 function renderCartDrawer() {
   const itemsEl = document.getElementById('cartItems');
-  const emptyEl = document.getElementById('cartEmpty');
   const footerEl = document.getElementById('cartFooter');
   const subtotalEl = document.getElementById('cartSubtotal');
   if (!itemsEl) return;
@@ -97,9 +96,15 @@ function renderCartDrawer() {
   const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
 
   if (entries.length === 0) {
-    itemsEl.innerHTML = '';
-    itemsEl.appendChild(emptyEl);
-    emptyEl.style.display = 'block';
+    // Rebuilt directly each time, rather than moving the original static
+    // #cartEmpty node around — once that node was replaced by real cart
+    // lines below, it's gone for good and re-querying it returns null.
+    itemsEl.innerHTML = `
+      <div class="cart-empty" id="cartEmpty">
+        <i class="fa-solid fa-utensils"></i>
+        <p>Your cart is empty.<br>Add something delicious from the menu.</p>
+      </div>
+    `;
     footerEl.style.display = 'none';
     return;
   }
@@ -140,6 +145,9 @@ function renderReviews() {
   if (!grid) return;
   const reviews = loadReviews();
   if (reviews.length === 0) {
+    // Reviews load from Firebase a moment after the page opens; this empty
+    // state can flash briefly even when reviews exist. See the listener
+    // started in DOMContentLoaded below.
     grid.innerHTML = `
       <div class="reviews-empty">
         <i class="fa-solid fa-comment-dots"></i>
@@ -161,6 +169,10 @@ function renderReviews() {
 document.addEventListener('DOMContentLoaded', () => {
 
   fetchLiveRates(renderAll);
+
+  /* ---------- Reviews: live from Firebase, shown to every visitor ---------- */
+  onReviewsChange(renderReviews);
+  startReviewsListener();
 
   /* ---------- Loader ---------- */
   const loader = document.getElementById('loader');
@@ -318,7 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------- Submit order via WhatsApp ---------- */
-  checkoutForm.addEventListener('submit', (e) => {
+  checkoutForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('custName').value.trim();
     const phone = document.getElementById('custPhone').value.trim();
@@ -347,20 +359,30 @@ document.addEventListener('DOMContentLoaded', () => {
     if (notes) message += `\n*Notes:* ${notes}`;
 
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    // Open WhatsApp first, synchronously, in direct response to the click —
+    // browsers block popups opened after an `await`, so this has to come
+    // before the Firebase write below.
     window.open(url, '_blank');
 
-    addOrder({
-      id: orderId,
-      items: entries.map(([id, qty]) => {
-        const item = MENU_DATA.find(m => m.id === id);
-        return { id, name: item.name, qty, price: item.price };
-      }),
-      subtotalBDT,
-      currency: currentCurrency,
-      name, phone, type: orderType, address, notes,
-      placedAt: Date.now(),
-      manualStatus: null,
-    });
+    try {
+      await addOrder({
+        id: orderId,
+        items: entries.map(([id, qty]) => {
+          const item = MENU_DATA.find(m => m.id === id);
+          return { id, name: item.name, qty, price: item.price };
+        }),
+        subtotalBDT,
+        currency: currentCurrency,
+        name, phone, type: orderType, address, notes,
+        placedAt: Date.now(),
+        manualStatus: null,
+      });
+    } catch (err) {
+      // The WhatsApp message already went out, so the order itself isn't
+      // lost — but it won't show up in tracking or the admin dashboard.
+      console.error('Could not save order to Firebase:', err);
+      showToast("Order sent on WhatsApp, but couldn't save it for tracking — check your connection.");
+    }
 
     document.getElementById('confirmOrderId').textContent = orderId;
     checkoutModal.classList.add('confirmed');
@@ -373,7 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Table reservation ---------- */
   const reserveForm = document.getElementById('reserveForm');
-  reserveForm.addEventListener('submit', (e) => {
+  reserveForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('resName').value.trim();
     const phone = document.getElementById('resPhone').value.trim();
@@ -386,15 +408,20 @@ document.addEventListener('DOMContentLoaded', () => {
     message += `*Name:* ${name}\n*Phone:* ${phone}\n*Date:* ${date}\n*Time:* ${time}\n*Guests:* ${guests}`;
     if (notes) message += `\n*Notes:* ${notes}`;
 
+    // Open WhatsApp first, synchronously — see the note in the checkout handler.
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
 
-    addReservation({ name, phone, date, time, guests, notes, placedAt: Date.now() });
-    showToast('Reservation request sent — confirm it on WhatsApp!');
+    try {
+      await addReservation({ name, phone, date, time, guests, notes, placedAt: Date.now() });
+      showToast('Reservation request sent — confirm it on WhatsApp!');
+    } catch (err) {
+      console.error('Could not save reservation to Firebase:', err);
+      showToast("Reservation sent on WhatsApp, but couldn't save it — check your connection.");
+    }
     reserveForm.reset();
   });
 
   /* ---------- Reviews ---------- */
-  renderReviews();
   const starInput = document.getElementById('starInput');
   const reviewRating = document.getElementById('reviewRating');
   starInput.querySelectorAll('i').forEach(star => {
@@ -407,35 +434,53 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  document.getElementById('reviewForm').addEventListener('submit', (e) => {
+  document.getElementById('reviewForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const rating = parseInt(reviewRating.value, 10);
     if (!rating) { showToast('Please pick a star rating'); return; }
     const name = document.getElementById('reviewName').value.trim();
     const comment = document.getElementById('reviewComment').value.trim();
+    const submitBtn = e.target.querySelector('button[type="submit"]');
 
-    const reviews = loadReviews();
-    reviews.unshift({ name, rating, comment, date: Date.now() });
-    saveReviews(reviews);
-    renderReviews();
-    showToast('Thanks for your review!');
-
-    e.target.reset();
-    reviewRating.value = 0;
-    starInput.querySelectorAll('i').forEach(s => s.classList.remove('active'));
+    submitBtn.disabled = true;
+    try {
+      await addReview({ name, rating, comment, date: Date.now() });
+      // no need to call renderReviews() here — the live Firebase listener
+      // (onReviewsChange) picks this up and re-renders automatically
+      showToast('Thanks for your review!');
+      e.target.reset();
+      reviewRating.value = 0;
+      starInput.querySelectorAll('i').forEach(s => s.classList.remove('active'));
+    } catch (err) {
+      console.error('Could not submit review:', err);
+      showToast("Couldn't submit your review — check your connection and try again.");
+    } finally {
+      submitBtn.disabled = false;
+    }
   });
 
   /* ---------- Order tracking ---------- */
-  function runTrackLookup(idOverride) {
+  async function runTrackLookup(idOverride) {
     const resultEl = document.getElementById('trackResult');
     const id = (idOverride || document.getElementById('trackOrderId').value).trim().toUpperCase();
     if (!id) return;
 
-    const orders = loadOrders();
-    const order = orders.find(o => o.id.toUpperCase() === id);
+    resultEl.innerHTML = `<div class="track-meta">Looking up order…</div>`;
+
+    let order;
+    try {
+      // Fetches just this one order document from Firebase, rather than
+      // syncing every order to every visitor's browser — works from any
+      // device now, not just the one the order was placed from.
+      order = await getOrderById(id);
+    } catch (err) {
+      console.error('Could not look up order:', err);
+      resultEl.innerHTML = `<div class="track-error">Couldn't look up that order — check your connection and try again.</div>`;
+      return;
+    }
 
     if (!order) {
-      resultEl.innerHTML = `<div class="track-error">No order found with ID "${id}" on this device.<br>Order tracking only works on the device the order was placed from.</div>`;
+      resultEl.innerHTML = `<div class="track-error">No order found with ID "${id}".<br>Double-check the order ID and try again.</div>`;
       return;
     }
 
