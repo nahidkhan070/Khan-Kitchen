@@ -1,30 +1,12 @@
 // ============================================================
-// Khan Kitchen & Culinary — Premium Site JS
-// Full cart + WhatsApp checkout
+// Khan Kitchen & Culinary — Customer Site JS
+// Cart + WhatsApp checkout + multi-currency + reservations +
+// reviews + order tracking.
+// Relies on js/shared.js (MENU_DATA, currency, orders, reviews,
+// reservations helpers) being loaded first.
 // ============================================================
 
-const WHATSAPP_NUMBER = '8801609597666'; // digits only, country code first
-
-const MENU_DATA = [
-  { id: 'chicken-seekh',   name: 'Chicken Seekh Kebab',    price: 14, category: 'seekh',  desc: 'Minced chicken, hand-shaped and charcoal-grilled with house spices.' },
-  { id: 'beef-seekh',      name: 'Beef Seekh Kebab',       price: 16, category: 'seekh',  desc: 'Classic minced beef skewer, smoky and robust.' },
-  { id: 'mutton-seekh',    name: 'Mutton Seekh Kebab',     price: 18, category: 'seekh',  desc: 'Rich minced mutton, our boldest traditional seekh.' },
-  { id: 'shami',           name: 'Shami Kebab',            price: 12, category: 'seekh',  desc: 'Pan-seared lentil & meat patty kebab, delicately spiced.' },
-  { id: 'chapli',          name: 'Chapli Kebab',           price: 14, category: 'seekh',  desc: 'Flattened, crisp-edged kebab in the Peshawari style.' },
-
-  { id: 'chicken-boti',    name: 'Chicken Boti Kebab',     price: 15, category: 'boti',   desc: 'Cubed chicken marinated overnight, grilled to a smoky char.' },
-  { id: 'beef-boti',       name: 'Beef Boti Kebab',        price: 17, category: 'boti',   desc: 'Tender cubed beef, charcoal-grilled with a deep marinade.' },
-  { id: 'malai-chicken',   name: 'Malai Chicken Kebab',    price: 15, category: 'boti',   desc: 'Creamy, cheese-marinated chicken — mild and rich.' },
-  { id: 'reshmi',          name: 'Reshmi Kebab',           price: 16, category: 'boti',   desc: 'Silky, yogurt-marinated chicken kebab.' },
-  { id: 'tandoori',        name: 'Tandoori Chicken Kebab', price: 16, category: 'boti',   desc: 'Classic tandoori spice blend, charred at high heat.' },
-  { id: 'hariyali',        name: 'Hariyali Chicken Kebab', price: 15, category: 'boti',   desc: 'Marinated in fresh herbs and green chili for a bright finish.' },
-  { id: 'afghani',         name: 'Afghani Chicken Kebab',  price: 17, category: 'boti',   desc: 'Mild, creamy marinade with a subtle smoky finish.' },
-
-  { id: 'doner',           name: 'Doner Kebab',            price: 13, category: 'fusion', desc: 'Stacked, slow-roasted layers shaved fresh to order.' },
-  { id: 'adana',           name: 'Turkish Adana Kebab',    price: 19, category: 'fusion', desc: 'Hand-minced, hand-pulled, and laced with Aleppo pepper.' },
-  { id: 'shish-taouk',     name: 'Shish Taouk Kebab',      price: 15, category: 'fusion', desc: 'Garlic-and-lemon marinated chicken, Levantine style.' },
-];
-
+// ---------- Cart ----------
 const CART_KEY = 'khanKitchenCart';
 let cart = loadCart();
 
@@ -45,7 +27,7 @@ function cartCount() {
   return Object.values(cart).reduce((sum, qty) => sum + qty, 0);
 }
 
-function cartSubtotal() {
+function cartSubtotalBDT() {
   return Object.entries(cart).reduce((sum, [id, qty]) => {
     const item = MENU_DATA.find(m => m.id === id);
     return sum + (item ? item.price * qty : 0);
@@ -77,7 +59,7 @@ function renderMenuGrid() {
       <div class="menu-item ${hideClass}" data-category="${item.category}">
         <div class="menu-item-top">
           <span class="menu-item-name">${item.name}</span>
-          <span class="menu-item-price">${item.price}</span>
+          <span class="menu-item-price">${formatPrice(item.price)}</span>
         </div>
         <p class="menu-item-desc">${item.desc}</p>
         <div class="menu-item-actions">
@@ -130,7 +112,7 @@ function renderCartDrawer() {
       <div class="cart-line">
         <div class="cart-line-info">
           <div class="cart-line-name">${item.name}</div>
-          <div class="cart-line-price">${qty} &times; ${item.price} = ${qty * item.price}</div>
+          <div class="cart-line-price">${qty} &times; ${formatPrice(item.price)} = ${formatPrice(item.price * qty)}</div>
         </div>
         <div class="qty-stepper">
           <button type="button" data-action="dec" data-id="${id}">-</button>
@@ -142,7 +124,7 @@ function renderCartDrawer() {
     `;
   }).join('');
 
-  subtotalEl.textContent = cartSubtotal();
+  subtotalEl.textContent = formatPrice(cartSubtotalBDT());
 }
 
 function showToast(message) {
@@ -153,7 +135,32 @@ function showToast(message) {
   showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
 }
 
+function renderReviews() {
+  const grid = document.getElementById('reviewsGrid');
+  if (!grid) return;
+  const reviews = loadReviews();
+  if (reviews.length === 0) {
+    grid.innerHTML = `
+      <div class="reviews-empty">
+        <i class="fa-solid fa-comment-dots"></i>
+        <p>No reviews yet — be the first to share your experience.</p>
+      </div>
+    `;
+    return;
+  }
+  grid.innerHTML = reviews.map(r => `
+    <div class="review-card">
+      <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+      <p class="review-comment">"${r.comment}"</p>
+      <div class="review-author">${r.name}</div>
+      <div class="review-date">${new Date(r.date).toLocaleDateString()}</div>
+    </div>
+  `).join('');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+
+  fetchLiveRates(renderAll);
 
   /* ---------- Loader ---------- */
   const loader = document.getElementById('loader');
@@ -205,6 +212,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.12 });
   revealEls.forEach(el => revealObserver.observe(el));
 
+  /* ---------- Currency selector ---------- */
+  const currencySelect = document.getElementById('currencySelect');
+  currencySelect.value = currentCurrency;
+  currencySelect.addEventListener('change', () => {
+    currentCurrency = currencySelect.value;
+    localStorage.setItem(CURRENCY_KEY, currentCurrency);
+    renderAll();
+  });
+
   /* ---------- Menu filter tabs ---------- */
   const filterBtns = document.querySelectorAll('.filter-btn');
   filterBtns.forEach(btn => {
@@ -255,8 +271,13 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Checkout modal ---------- */
   const checkoutOverlay = document.getElementById('checkoutOverlay');
   const checkoutModal = document.getElementById('checkoutModal');
+  const checkoutForm = document.getElementById('checkoutForm');
+
   const openCheckout = () => {
     if (cartCount() === 0) return;
+    checkoutModal.classList.remove('confirmed');
+    checkoutForm.reset();
+    document.getElementById('addressGroup').style.display = 'none';
     renderCheckoutSummary();
     closeCart();
     checkoutOverlay.classList.add('open');
@@ -269,28 +290,35 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('checkoutBtn').addEventListener('click', openCheckout);
   document.getElementById('checkoutClose').addEventListener('click', closeCheckout);
   checkoutOverlay.addEventListener('click', closeCheckout);
+  document.getElementById('confirmCloseBtn').addEventListener('click', closeCheckout);
+  document.getElementById('confirmTrackBtn').addEventListener('click', () => {
+    const orderId = document.getElementById('confirmOrderId').textContent;
+    closeCheckout();
+    document.getElementById('trackOrderId').value = orderId;
+    document.getElementById('track').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => runTrackLookup(orderId), 500);
+  });
 
   function renderCheckoutSummary() {
     const summaryEl = document.getElementById('checkoutSummary');
     const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
     const lines = entries.map(([id, qty]) => {
       const item = MENU_DATA.find(m => m.id === id);
-      return `<div class="checkout-summary-line"><span>${qty} &times; ${item.name}</span><span>${qty * item.price}</span></div>`;
+      return `<div class="checkout-summary-line"><span>${qty} &times; ${item.name}</span><span>${formatPrice(item.price * qty)}</span></div>`;
     }).join('');
-    summaryEl.innerHTML = lines + `<div class="checkout-summary-total"><span>Subtotal</span><span>${cartSubtotal()}</span></div>`;
+    summaryEl.innerHTML = lines + `<div class="checkout-summary-total"><span>Subtotal</span><span>${formatPrice(cartSubtotalBDT())}</span></div>`;
   }
 
   /* ---------- Order type toggle (pickup/delivery) ---------- */
   const addressGroup = document.getElementById('addressGroup');
   document.querySelectorAll('input[name="orderType"]').forEach(radio => {
     radio.addEventListener('change', () => {
-      addressGroup.style.display = radio.value === 'Delivery' && radio.checked ? 'block' : addressGroup.style.display;
       if (radio.checked) addressGroup.style.display = radio.value === 'Delivery' ? 'block' : 'none';
     });
   });
 
   /* ---------- Submit order via WhatsApp ---------- */
-  document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+  checkoutForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const name = document.getElementById('custName').value.trim();
     const phone = document.getElementById('custPhone').value.trim();
@@ -301,13 +329,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
     if (entries.length === 0) return;
 
-    let message = `*New Order — Khan Kitchen & Culinary*\n\n`;
+    const subtotalBDT = cartSubtotalBDT();
+    const orderId = genOrderId();
+    const showingOtherCurrency = currentCurrency !== 'BDT';
+
+    let message = `*New Order — Khan Kitchen & Culinary*\n*Order ID:* ${orderId}\n\n`;
     entries.forEach(([id, qty]) => {
       const item = MENU_DATA.find(m => m.id === id);
-      message += `• ${qty} x ${item.name} — ${qty * item.price}\n`;
+      message += `• ${qty} x ${item.name} — ৳${item.price * qty}\n`;
     });
-    message += `\n*Subtotal:* ${cartSubtotal()}\n`;
-    message += `\n*Name:* ${name}`;
+    message += `\n*Subtotal:* ৳${subtotalBDT}`;
+    if (showingOtherCurrency) message += ` (${formatPrice(subtotalBDT)} shown to customer)`;
+    message += `\n\n*Name:* ${name}`;
     message += `\n*Phone:* ${phone}`;
     message += `\n*Order Type:* ${orderType}`;
     if (orderType === 'Delivery' && address) message += `\n*Address:* ${address}`;
@@ -316,8 +349,116 @@ document.addEventListener('DOMContentLoaded', () => {
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
 
-    showToast('Order ready — confirm it on WhatsApp!');
-    closeCheckout();
+    addOrder({
+      id: orderId,
+      items: entries.map(([id, qty]) => {
+        const item = MENU_DATA.find(m => m.id === id);
+        return { id, name: item.name, qty, price: item.price };
+      }),
+      subtotalBDT,
+      currency: currentCurrency,
+      name, phone, type: orderType, address, notes,
+      placedAt: Date.now(),
+      manualStatus: null,
+    });
+
+    document.getElementById('confirmOrderId').textContent = orderId;
+    checkoutModal.classList.add('confirmed');
+
+    // clear the cart now that the order has been placed
+    cart = {};
+    saveCart();
+    renderAll();
+  });
+
+  /* ---------- Table reservation ---------- */
+  const reserveForm = document.getElementById('reserveForm');
+  reserveForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('resName').value.trim();
+    const phone = document.getElementById('resPhone').value.trim();
+    const date = document.getElementById('resDate').value;
+    const time = document.getElementById('resTime').value;
+    const guests = document.getElementById('resGuests').value;
+    const notes = document.getElementById('resNotes').value.trim();
+
+    let message = `*New Table Reservation — Khan Kitchen & Culinary*\n\n`;
+    message += `*Name:* ${name}\n*Phone:* ${phone}\n*Date:* ${date}\n*Time:* ${time}\n*Guests:* ${guests}`;
+    if (notes) message += `\n*Notes:* ${notes}`;
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+
+    addReservation({ name, phone, date, time, guests, notes, placedAt: Date.now() });
+    showToast('Reservation request sent — confirm it on WhatsApp!');
+    reserveForm.reset();
+  });
+
+  /* ---------- Reviews ---------- */
+  renderReviews();
+  const starInput = document.getElementById('starInput');
+  const reviewRating = document.getElementById('reviewRating');
+  starInput.querySelectorAll('i').forEach(star => {
+    star.addEventListener('click', () => {
+      const val = parseInt(star.dataset.star, 10);
+      reviewRating.value = val;
+      starInput.querySelectorAll('i').forEach(s => {
+        s.classList.toggle('active', parseInt(s.dataset.star, 10) <= val);
+      });
+    });
+  });
+
+  document.getElementById('reviewForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const rating = parseInt(reviewRating.value, 10);
+    if (!rating) { showToast('Please pick a star rating'); return; }
+    const name = document.getElementById('reviewName').value.trim();
+    const comment = document.getElementById('reviewComment').value.trim();
+
+    const reviews = loadReviews();
+    reviews.unshift({ name, rating, comment, date: Date.now() });
+    saveReviews(reviews);
+    renderReviews();
+    showToast('Thanks for your review!');
+
+    e.target.reset();
+    reviewRating.value = 0;
+    starInput.querySelectorAll('i').forEach(s => s.classList.remove('active'));
+  });
+
+  /* ---------- Order tracking ---------- */
+  function runTrackLookup(idOverride) {
+    const resultEl = document.getElementById('trackResult');
+    const id = (idOverride || document.getElementById('trackOrderId').value).trim().toUpperCase();
+    if (!id) return;
+
+    const orders = loadOrders();
+    const order = orders.find(o => o.id.toUpperCase() === id);
+
+    if (!order) {
+      resultEl.innerHTML = `<div class="track-error">No order found with ID "${id}" on this device.<br>Order tracking only works on the device the order was placed from.</div>`;
+      return;
+    }
+
+    const status = computeOrderStatus(order);
+    const stages = orderStatusStages(order.type);
+    const currentIndex = stages.indexOf(status);
+
+    resultEl.innerHTML = `
+      <div class="track-order-id">${order.id}</div>
+      <div class="track-meta">${order.type} &middot; placed ${new Date(order.placedAt).toLocaleString()}</div>
+      <div class="track-timeline">
+        ${stages.map((stage, i) => `
+          <div class="track-step ${i < currentIndex ? 'done' : ''} ${i === currentIndex ? 'current' : ''}">
+            <div class="track-step-dot"><i class="fa-solid ${i < currentIndex ? 'fa-check' : 'fa-circle'}"></i></div>
+            <span>${stage}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+  document.getElementById('trackBtn').addEventListener('click', () => runTrackLookup());
+  document.getElementById('trackOrderId').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') runTrackLookup();
   });
 
   /* ---------- Footer year ---------- */

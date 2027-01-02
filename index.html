@@ -8,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="css/style.css" />
 <link rel="icon" href="logo.png" type="image/png">
@@ -35,12 +35,21 @@
       <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
       <li><a href="#about" class="nav-link" data-section="about">About</a></li>
       <li><a href="#menu" class="nav-link" data-section="menu">Menu</a></li>
+      <li><a href="#reserve" class="nav-link" data-section="reserve">Reserve</a></li>
       <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
       <li><a href="#location" class="nav-link" data-section="location">Location</a></li>
     </ul>
-    <button class="nav-cart" id="cartToggle">
-      <i class="fa-solid fa-bag-shopping"></i> Cart <span class="cart-count" id="cartCount">0</span>
-    </button>
+    <div class="nav-right">
+      <select class="currency-select" id="currencySelect" aria-label="Select currency">
+        <option value="BDT">৳ BDT</option>
+        <option value="USD">$ USD</option>
+        <option value="EUR">€ EUR</option>
+        <option value="GBP">£ GBP</option>
+      </select>
+      <button class="nav-cart" id="cartToggle">
+        <i class="fa-solid fa-bag-shopping"></i> Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
     <button class="hamburger" id="hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
@@ -115,6 +124,48 @@
   </div>
 </section>
 
+<!-- WEBSITE FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <p class="section-tag reveal center">Website Features</p>
+    <h2 class="section-title reveal center">Everything You Need <span class="accent-text">in One Place.</span></h2>
+    <p class="section-note reveal center">Built to do more than show a menu — this site handles the whole order, from browsing to the kitchen.</p>
+
+    <div class="features-grid">
+      <a href="#menu" class="feature-card reveal">
+        <div class="feature-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+        <h3>Online Food Ordering</h3>
+        <p>Add dishes to a real cart and send the order straight to our kitchen on WhatsApp.</p>
+      </a>
+      <a href="#menu" class="feature-card reveal">
+        <div class="feature-icon"><i class="fa-solid fa-book-open"></i></div>
+        <h3>Food Menu</h3>
+        <p>Browse every dish by collection, with live prices in your currency of choice.</p>
+      </a>
+      <a href="#reserve" class="feature-card reveal">
+        <div class="feature-icon"><i class="fa-solid fa-calendar-check"></i></div>
+        <h3>Table Reservation</h3>
+        <p>Book a table in seconds — your request goes straight to our kitchen too.</p>
+      </a>
+      <a href="admin.html" class="feature-card reveal">
+        <div class="feature-icon"><i class="fa-solid fa-gauge-high"></i></div>
+        <h3>Admin Dashboard</h3>
+        <p>A staff view of orders and reservations as they come in. (Local demo preview.)</p>
+      </a>
+      <a href="#reviews" class="feature-card reveal">
+        <div class="feature-icon"><i class="fa-solid fa-star"></i></div>
+        <h3>Customer Reviews</h3>
+        <p>Real guest reviews, written and posted right here on the site.</p>
+      </a>
+      <a href="#track" class="feature-card reveal">
+        <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+        <h3>Delivery Tracking</h3>
+        <p>Look up any order by its ID and see where it stands, start to finish.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- MENU -->
 <section class="section section-alt" id="menu">
   <div class="container">
@@ -153,6 +204,7 @@
       <button class="filter-btn" data-filter="seekh">Traditional Seekh</button>
       <button class="filter-btn" data-filter="boti">Boti Masterpiece</button>
       <button class="filter-btn" data-filter="fusion">Global Fusion</button>
+      <button class="filter-btn" data-filter="drinks">Beverages</button>
     </div>
 
     <!-- Menu items -->
@@ -207,6 +259,115 @@
   </div>
 </section>
 
+<!-- TABLE RESERVATION -->
+<section class="section section-alt" id="reserve">
+  <div class="container reserve-grid">
+    <div class="reserve-info reveal">
+      <p class="section-tag">Table Reservation</p>
+      <h2 class="section-title">Save Your <span class="accent-text">Spot by the Fire.</span></h2>
+      <p>
+        Planning to dine in? Reserve a table and we'll confirm your booking over WhatsApp —
+        no phone tag required.
+      </p>
+      <ul class="location-list">
+        <li><i class="fa-solid fa-circle-check"></i> Instant confirmation request</li>
+        <li><i class="fa-solid fa-circle-check"></i> Large groups welcome</li>
+        <li><i class="fa-solid fa-circle-check"></i> Same-day bookings accepted</li>
+      </ul>
+    </div>
+
+    <form class="reserve-form reveal" id="reserveForm">
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" id="resName" required placeholder=" " />
+          <label for="resName">Your Name</label>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="resPhone" required placeholder=" " />
+          <label for="resPhone">Phone Number</label>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="date" id="resDate" required />
+          <label for="resDate">Date</label>
+        </div>
+        <div class="form-group">
+          <input type="time" id="resTime" required />
+          <label for="resTime">Time</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <input type="number" id="resGuests" min="1" max="30" required placeholder=" " />
+        <label for="resGuests">Number of Guests</label>
+      </div>
+      <div class="form-group">
+        <textarea id="resNotes" rows="2" placeholder=" "></textarea>
+        <label for="resNotes">Special Requests (optional)</label>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">
+        <span>Request Reservation</span><i class="fa-brands fa-whatsapp"></i>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+<section class="section" id="reviews">
+  <div class="container">
+    <p class="section-tag reveal center">Customer Reviews</p>
+    <h2 class="section-title reveal center">What Guests Are <span class="accent-text">Saying.</span></h2>
+
+    <div class="reviews-grid" id="reviewsGrid">
+      <!-- populated by JS; shows empty state until real reviews are submitted -->
+    </div>
+
+    <div class="review-form-wrap reveal">
+      <h3>Leave a Review</h3>
+      <form id="reviewForm" class="review-form">
+        <div class="star-input" id="starInput">
+          <i class="fa-solid fa-star" data-star="1"></i>
+          <i class="fa-solid fa-star" data-star="2"></i>
+          <i class="fa-solid fa-star" data-star="3"></i>
+          <i class="fa-solid fa-star" data-star="4"></i>
+          <i class="fa-solid fa-star" data-star="5"></i>
+          <input type="hidden" id="reviewRating" value="0" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <input type="text" id="reviewName" required placeholder=" " />
+            <label for="reviewName">Your Name</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <textarea id="reviewComment" rows="3" required placeholder=" "></textarea>
+          <label for="reviewComment">Your Review</label>
+        </div>
+        <button type="submit" class="btn btn-outline btn-full">
+          <span>Post Review</span><i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER TRACKING -->
+<section class="section section-alt" id="track">
+  <div class="container">
+    <p class="section-tag reveal center">Delivery Tracking</p>
+    <h2 class="section-title reveal center">Track Your <span class="accent-text">Order.</span></h2>
+    <p class="section-note reveal center">Enter the Order ID from your WhatsApp confirmation to see its status.</p>
+
+    <div class="track-box reveal">
+      <div class="track-input-row">
+        <input type="text" id="trackOrderId" placeholder="e.g. KK482913" />
+        <button type="button" class="btn btn-primary" id="trackBtn"><span>Track</span><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+      <div id="trackResult" class="track-result"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ORDER CTA BANNER -->
 <section class="order-banner">
   <div class="container order-banner-inner reveal">
@@ -256,8 +417,11 @@
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#menu">Menu</a></li>
-      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reserve">Reserve a Table</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#track">Track Order</a></li>
       <li><a href="#location">Location</a></li>
+      <li><a href="admin.html">Staff Dashboard</a></li>
     </ul>
     <p class="footer-copy">&copy; <span id="year"></span> Khan Kitchen &amp; Culinary. All rights reserved.</p>
   </div>
@@ -303,6 +467,18 @@
     <button class="cart-close" id="checkoutClose" aria-label="Close checkout"><i class="fa-solid fa-xmark"></i></button>
   </div>
 
+  <div class="order-confirmation" id="orderConfirmation">
+    <div class="confirm-icon"><i class="fa-solid fa-circle-check"></i></div>
+    <h3>Order Sent!</h3>
+    <p>Your order reference is</p>
+    <div class="confirm-order-id" id="confirmOrderId">KK000000</div>
+    <p class="confirm-note">We've opened WhatsApp with your order pre-filled — hit <strong>Send</strong> there to confirm it with our kitchen.</p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-primary" id="confirmTrackBtn"><span>Track This Order</span><i class="fa-solid fa-arrow-right"></i></button>
+      <button type="button" class="btn btn-outline" id="confirmCloseBtn"><span>Close</span></button>
+    </div>
+  </div>
+
   <form id="checkoutForm" class="checkout-form">
     <div class="checkout-summary" id="checkoutSummary"></div>
 
@@ -343,6 +519,7 @@
   </form>
 </div>
 
+<script src="js/shared.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>

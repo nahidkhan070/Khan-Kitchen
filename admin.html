@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Staff Dashboard | Khan Kitchen &amp; Culinary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/admin.css" />
+<link rel="icon" href="logo.png" type="image/png">
+</head>
+<body>
+
+<div class="admin-shell">
+
+  <!-- PIN GATE -->
+  <div class="admin-gate" id="adminGate">
+    <img src="logo.png" alt="Khan Kitchen" class="admin-logo" />
+    <h1>Staff Dashboard</h1>
+    <p>Enter the staff PIN to continue.</p>
+    <form id="pinForm" class="pin-form">
+      <input type="password" id="pinInput" inputmode="numeric" maxlength="4" placeholder="••••" autofocus />
+      <button type="submit" class="btn btn-primary">Unlock</button>
+    </form>
+    <p class="pin-error" id="pinError" style="display:none;">Incorrect PIN. Try again.</p>
+    <p class="demo-note">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      Demo PIN: <code>1234</code>. This is a local, device-only preview — see the note below once unlocked.
+    </p>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="admin-dashboard" id="adminDashboard" style="display:none;">
+    <header class="admin-header">
+      <div class="admin-header-left">
+        <img src="logo.png" alt="Khan Kitchen" class="admin-logo-sm" />
+        <h1>Staff Dashboard</h1>
+      </div>
+      <a href="index.html" class="btn btn-outline"><span>Back to Site</span></a>
+    </header>
+
+    <div class="admin-banner">
+      <i class="fa-solid fa-circle-info"></i>
+      <p>
+        <strong>This is a local demo, not a production admin system.</strong>
+        Orders, reservations and reviews shown here are stored in <em>this browser's</em> storage only —
+        they are not synced from customers' devices or a real server. To give your staff a real,
+        shared, secure dashboard, this page would need a backend database (e.g. Firebase, Supabase, or
+        a custom server) in place of browser storage.
+      </p>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="orders">Orders</button>
+      <button class="admin-tab" data-tab="reservations">Reservations</button>
+      <button class="admin-tab" data-tab="reviews">Reviews</button>
+    </div>
+
+    <section class="admin-panel" id="panel-orders">
+      <div class="admin-panel-head">
+        <h2>Orders <span id="ordersCount" class="admin-count">0</span></h2>
+        <button class="btn btn-outline btn-sm" id="clearOrders"><span>Clear All</span></button>
+      </div>
+      <div id="ordersList" class="admin-list"></div>
+    </section>
+
+    <section class="admin-panel" id="panel-reservations" style="display:none;">
+      <div class="admin-panel-head">
+        <h2>Reservations <span id="reservationsCount" class="admin-count">0</span></h2>
+        <button class="btn btn-outline btn-sm" id="clearReservations"><span>Clear All</span></button>
+      </div>
+      <div id="reservationsList" class="admin-list"></div>
+    </section>
+
+    <section class="admin-panel" id="panel-reviews" style="display:none;">
+      <div class="admin-panel-head">
+        <h2>Reviews <span id="reviewsCount" class="admin-count">0</span></h2>
+        <button class="btn btn-outline btn-sm" id="clearReviews"><span>Clear All</span></button>
+      </div>
+      <div id="reviewsList" class="admin-list"></div>
+    </section>
+  </div>
+
+</div>
+
+<script src="js/shared.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
